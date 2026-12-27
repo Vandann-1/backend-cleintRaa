@@ -1,0 +1,28 @@
+# Traefik Static Configuration (ClientEra API Gateway)
+global:
+  checkNewVersion: false
+  sendAnonymousUsage: false
+
+log:
+  level: INFO
+
+accessLog: {}
+
+# Dev-only dashboard on :8080; disable or protect with basicAuth + TLS in production
+api:
+  dashboard: true
+  insecure: true
+
+ping:
+  entryPoint: web
+
+entryPoints:
+  web:
+    address: ":80"
+  websecure:
+    address: ":443"
+
+providers:
+  file:
+    filename: /etc/traefik/dynamic.yml
+    watch: true
